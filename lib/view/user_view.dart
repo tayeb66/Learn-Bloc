@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:learn_flutter_bloc/bloc/user_bloc.dart';
 import 'package:learn_flutter_bloc/bloc/user_details_bloc.dart';
 import 'package:learn_flutter_bloc/event/user_details_event.dart';
@@ -36,13 +38,13 @@ class HomePage extends StatelessWidget {
                   return GestureDetector(
                     onTap: (){
                       context.read<UserDetailsBloc>().add(LoadUserDetailsEvent(id: user.id));
-                      Navigator.push(
+                      /*Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) => const UserDetailsView(),
                         ),
-                      );
-                      //Get.to(UserDetailsView());
+                      );*/
+                      Get.to(UserDetailsView());
                     },
                     child: ListTile(
                       leading: CircleAvatar(child: Text('${user.id}')),
