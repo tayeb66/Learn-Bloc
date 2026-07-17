@@ -1,6 +1,6 @@
 abstract class CreateUserEvent {}
 
-class SubmitCreateUserEvent extends CreateUserEvent{
+class SubmitCreateUserEvent extends CreateUserEvent {
   final String name;
   final String email;
 

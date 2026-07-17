@@ -10,7 +10,7 @@ import 'package:learn_flutter_bloc/repository/user_details_repo.dart';
 import 'package:learn_flutter_bloc/repository/user_repo.dart';
 import 'package:learn_flutter_bloc/view/user_view.dart';
 
-void main(){
+void main() {
   runApp(MyApp());
 }
 
@@ -27,9 +27,21 @@ class MyApp extends StatelessWidget {
       ],
       child: MultiBlocProvider(
         providers: [
-          BlocProvider(create: (context) => UserBloc(userRepo: RepositoryProvider.of<UserRepo>(context))..add(LoadUserEvent())),
-          BlocProvider(create: (context) => UserDetailsBloc(userDetailsRepo: RepositoryProvider.of<UserDetailsRepo>(context))),
-          BlocProvider(create: (context) => CreateUserBloc(createUserRepo: RepositoryProvider.of<CreateUserRepo>(context))),
+          BlocProvider(
+            create: (context) =>
+                UserBloc(userRepo: RepositoryProvider.of<UserRepo>(context))
+                  ..add(LoadUserEvent()),
+          ),
+          BlocProvider(
+            create: (context) => UserDetailsBloc(
+              userDetailsRepo: RepositoryProvider.of<UserDetailsRepo>(context),
+            ),
+          ),
+          BlocProvider(
+            create: (context) => CreateUserBloc(
+              createUserRepo: RepositoryProvider.of<CreateUserRepo>(context),
+            ),
+          ),
         ],
         child: GetMaterialApp(
           debugShowCheckedModeBanner: false,
