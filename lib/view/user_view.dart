@@ -18,7 +18,7 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       appBar: CustomAppBar(title: "Learn Flutter Bloc"),
       body: Center(
-        child: BlocBuilder<UserBloc,UserState>(
+        child: BlocBuilder<UserBloc, UserState>(
           builder: (context, state) {
             /*if(state is UserInitialData){
               return ElevatedButton(
@@ -26,18 +26,18 @@ class HomePage extends StatelessWidget {
                 child: const Text('Load Live Data'),
               );
             }*/
-            if(state is UserLoadingData || state is UserInitialData){
+            if (state is UserLoadingData || state is UserInitialData) {
               return const CircularProgressIndicator();
-            }
-
-            else if(state is UserSuccessData){
+            } else if (state is UserSuccessData) {
               return ListView.builder(
                 itemCount: state.userList.length,
                 itemBuilder: (context, index) {
                   final user = state.userList[index];
                   return GestureDetector(
-                    onTap: (){
-                      context.read<UserDetailsBloc>().add(LoadUserDetailsEvent(id: user.id));
+                    onTap: () {
+                      context.read<UserDetailsBloc>().add(
+                        LoadUserDetailsEvent(id: user.id),
+                      );
                       /*Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -48,24 +48,30 @@ class HomePage extends StatelessWidget {
                     },
                     child: ListTile(
                       leading: CircleAvatar(child: Text('${user.id}')),
-                      title: Text(user.name, style: const TextStyle(fontWeight: FontWeight.bold)),
+                      title: Text(
+                        user.name,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
                       subtitle: Text(user.email),
                     ),
                   );
                 },
               );
-            }
-
-            else if (state is UserErrorData) {
+            } else if (state is UserErrorData) {
               return Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(state.errorData, style: const TextStyle(color: Colors.red), textAlign: .center),
+                    Text(
+                      state.errorData,
+                      style: const TextStyle(color: Colors.red),
+                      textAlign: .center,
+                    ),
                     const SizedBox(height: 12),
                     ElevatedButton(
-                      onPressed: () => context.read<UserBloc>().add(LoadUserEvent()),
+                      onPressed: () =>
+                          context.read<UserBloc>().add(LoadUserEvent()),
                       child: const Text('Try Again'),
                     ),
                   ],
