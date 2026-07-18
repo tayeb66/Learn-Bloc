@@ -34,9 +34,9 @@ class HomePage extends StatelessWidget {
                   context: context,
                   barrierDismissible: true,
                   builder: (context) {
-                    return BlocBuilder<CreateUserBloc, CreateUserState>(
+                    return BlocBuilder<LoginBloc, LoginState>(
                       builder: (context, state) {
-                        final controller = context.read<CreateUserBloc>();
+                        final controller = context.read<LoginBloc>();
                         return AlertDialog(
                           title: Text("Create User"),
                           content: Column(

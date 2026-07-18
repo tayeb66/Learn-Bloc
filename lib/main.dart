@@ -38,7 +38,7 @@ class MyApp extends StatelessWidget {
             ),
           ),
           BlocProvider(
-            create: (context) => CreateUserBloc(
+            create: (context) => LoginBloc(
               createUserRepo: RepositoryProvider.of<CreateUserRepo>(context),
             ),
           ),
