@@ -25,42 +25,50 @@ class HomePage extends StatelessWidget {
         children: [
           Align(
             alignment: AlignmentGeometry.centerRight,
-            child: ElevatedButton(
-              style: ButtonStyle(
-                backgroundColor: WidgetStatePropertyAll(Colors.blue)
-              ),
-              onPressed: (){
-                showDialog(
-                  context: context,
-                  barrierDismissible: true,
-                  builder: (context) {
-                    return BlocBuilder<LoginBloc, LoginState>(
-                      builder: (context, state) {
-                        final controller = context.read<LoginBloc>();
-                        return AlertDialog(
-                          title: Text("Create User"),
-                          content: Column(
-                            children: [
-                              TextField(
-                                controller: controller.nameController,
-                                decoration: InputDecoration(labelText: "Full Name"),
-                              ),
-                              TextField(
-                                controller: controller.emailController,
-                                decoration: InputDecoration(labelText: "Email Address"),
-                              ),
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: ElevatedButton(
+                style: ButtonStyle(
+                  backgroundColor: WidgetStatePropertyAll(Colors.blue)
+                ),
+                onPressed: (){
+                  showDialog(
+                    context: context,
+                    barrierDismissible: true,
+                    builder: (context) {
+                      return BlocBuilder<LoginBloc, LoginState>(
+                        builder: (context, state) {
+                          final controller = context.read<LoginBloc>();
+                          return AlertDialog(
+                            title: Text("Create User"),
+                            content: Column(
+                              children: [
+                                TextField(
+                                  controller: controller.nameController,
+                                  decoration: InputDecoration(labelText: "Full Name"),
+                                ),
+                                TextField(
+                                  controller: controller.emailController,
+                                  decoration: InputDecoration(labelText: "Email Address"),
+                                ),
+                              ],
+                            ),
+                            actions: [
+                              ElevatedButton(onPressed: () {
+                                Get.back();
+                              }, child: Text("Cancel")),
+                              ElevatedButton(onPressed: () {
+                                Get.back();
+                              }, child: Text("Save")),
                             ],
-                          ),
-                          actions: [
-
-                          ],
-                        );
-                      },
-                    );
-                  },
-                );
-              },
-              child: Text("Create User",style: TextStyle(color: Colors.white,fontWeight: FontWeight.bold),),
+                          );
+                        },
+                      );
+                    },
+                  );
+                },
+                child: Text("Create User",style: TextStyle(color: Colors.white,fontWeight: FontWeight.bold),),
+              ),
             ),
           ),
           BlocBuilder<UserBloc, UserState>(
